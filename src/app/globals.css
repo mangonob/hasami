@@ -122,9 +122,12 @@ kbd { display: inline-flex; align-items: center; justify-content: center; min-wi
 .install-panel .button { margin-top: 20px; padding-inline: 18px; }
 .site-footer { border-top: 1px solid var(--border); }
 .footer-inner { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-.footer-inner > p { font-size: 13px; line-height: 20px; color: var(--muted); text-align: end; }
+.footer-links { display: flex; align-items: center; justify-content: flex-end; gap: 24px; font-size: 13px; line-height: 20px; color: var(--muted); text-align: end; overflow-wrap: anywhere; }
+.footer-links a { padding-block: 12px; color: var(--accent); }
+.footer-links a:hover { text-decoration: underline; }
 
 @media (max-width: 767px) {
+  .footer-links { gap: 12px; }
   .navigation { gap: 8px; min-width: 0; }
   .section-link { display: none; }
   .header-inner { gap: 8px; }

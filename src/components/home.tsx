@@ -3,17 +3,8 @@
 import Image from "next/image";
 import { useTranslations } from "use-intl";
 import { HeroParticles } from "./hero-particles";
-import { LanguageMenu } from "./language-menu";
+import { Download, SiteFooter, SiteHeader } from "./site-navigation";
 import { assetBase as assets } from "@/lib/assets";
-
-function Brand() {
-  return <a className="brand" href="#top" aria-label="Hasami"><Image src={`${assets}a148af4bc8319874.svg`} width={29} height={29} alt="" /><span>Hasami</span></a>;
-}
-
-function Download({ children, small = false }: { children: React.ReactNode; small?: boolean }) {
-  // The download URL is intentionally empty until a release is available.
-  return <button className={small ? "button button-small" : "button button-primary"} type="button" disabled>{children}</button>;
-}
 
 export function Home() {
   const t = useTranslations();
@@ -31,18 +22,7 @@ export function Home() {
 
   return (
     <>
-      <header id="top" className="site-header">
-        <div className="container header-inner">
-          <Brand />
-          <nav className="navigation">
-            <a className="section-link" href="#features">{t("features")}</a>
-            <a className="section-link" href="#shortcuts">{t("shortcuts")}</a>
-            <a className="section-link" href="#install">{t("install")}</a>
-            <LanguageMenu />
-            <Download small>{t("download")}</Download>
-          </nav>
-        </div>
-      </header>
+      <SiteHeader home />
 
       <main>
         <section className="hero" aria-labelledby="hero-title">
@@ -95,7 +75,7 @@ export function Home() {
         </section>
       </main>
 
-      <footer className="site-footer"><div className="container footer-inner"><Brand /><p>{t("footer")}</p></div></footer>
+      <SiteFooter home />
     </>
   );
 }
