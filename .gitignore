@@ -1,0 +1,10 @@
+node_modules/
+.pnpm-store/
+.playwright-mcp/
+.next/
+out/
+*.tsbuildinfo
+.DS_Store
+.env*
+!.env.example
+npm-debug.log*
